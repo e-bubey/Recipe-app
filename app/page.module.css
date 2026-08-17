@@ -1,150 +1,156 @@
 .page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
+  min-height: 100vh;
+  background: #f8f8f8;
+  padding: 40px 20px;
 }
 
-.main {
-  display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
+.back {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: #333;
   font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
 }
 
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
+.back:hover {
+  text-decoration: underline;
 }
 
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
 }
 
-.ctas {
-  display: flex;
-  flex-direction: row;
+.image {
   width: 100%;
-  max-width: 440px;
-  gap: 16px;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.info h1 {
+  font-size: 25px;
+  margin: 15px 0 20px;
+  color: #222;
+  /* font-family: sans-serif; */
+}
+
+.cuisine {
+  color: #e85d04;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.difficulty {
+  color: #555;
+  font-size: 18px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.details div {
+  background: #f5f5f5;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.details strong {
+  display: block;
+  font-size: 22px;
+  color: #222;
+}
+
+.details span {
+  color: #666;
   font-size: 14px;
 }
 
-.ctas a {
+.section {
+  background: white;
+  margin-top: 30px;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.section h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.ingredients {
+  padding-left: 25px;
+}
+
+.ingredients li {
+  margin-bottom: 10px;
+  color: #444;
+}
+
+.instructions {
+  list-style: none;
+  padding: 0;
+}
+
+.instructions li {
   display: flex;
-  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+
+.instructions span {
+  min-width: 32px;
+  height: 32px;
+  display: flex;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  justify-content: center;
+  background: #e85d04;
+  color: white;
+  border-radius: 50%;
+  font-weight: bold;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.instructions p {
+  margin: 5px 0 0;
+  line-height: 1.6;
+  color: #444;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
-}
-
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 25px;
   }
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
-}
-
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
+  .image {
+    height: 300px;
   }
 
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
+  .info h1 {
     font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
   }
 }
-
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
-
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
-  }
-}
-
-.code {
-  font-family: var(--font-geist-mono);
-  font-size: 0.9em;
-  background: color-mix(in srgb, currentColor 8%, transparent);
-  padding: 0.1em 0.4em;
-  border-radius: 6px;
+.recipeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  column-gap: 15px;
+  row-gap: 25px;
 }
